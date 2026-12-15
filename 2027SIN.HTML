@@ -152,6 +152,7 @@ footer { color: var(--muted); font-size: 13px; text-align: center; padding: 40px
 .gate { display: inline-flex; align-items: center; gap: 6px; margin-top: 14px; font-size: 13px; color: var(--spot); border: 1px solid #d6e1f7; border-radius: 999px; padding: 5px 12px; }
 .gate .icon { width: 14px; height: 14px; }
 .gate:hover { background: #e8effc; }
+.maps { display: flex; flex-direction: column; gap: 6px; align-items: flex-end; }
 .tickets { list-style: none; margin: 0; padding: 0; }
 .tickets li { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 0; border-top: 1px solid #f1efeb; }
 .tickets li:first-child { border-top: none; }
@@ -323,7 +324,8 @@ const DAYS = [
   ]},
   { date: "2/6", week: "六", title: "魚尾獅與濱海灣花園", items: [
     { t: "08:30", kind: "food", icon: "food", title: "早餐・亞坤 Bugis Junction 店", note: "200 Victoria Street・飯店步行約 8 分鐘", q: "Ya Kun Kaya Toast Bugis Junction, 200 Victoria Street, Singapore", b: 7 },
-    { t: "10:30", kind: "spot", icon: "pin",  info: "merlion", title: "魚尾獅公園", q: "Merlion Park Singapore" },
+    { t: "09:30", kind: "spot", icon: "pin",  info: "merlion", title: "魚尾獅公園", note: "拍完走濱海灣一圈：禧街橋 → 濱海藝術中心（榴槤造型）→ 螺旋橋 → 金沙，邊走邊拍天際線", q: "Merlion Park Singapore" },
+    { t: "10:00", kind: "food", icon: "food", title: "椰子飲料・Mr. Coconut（魚尾獅店）", note: "⭐ 一定要去點！拍完魚尾獅就在旁邊，買一杯邊走邊喝", q: "Mr Coconut Merlion Park Singapore" },
     { t: "11:30", kind: "food", icon: "food", title: "午餐・Rasapura Masters", note: "Food court", q: "Rasapura Masters Marina Bay Sands", b: 15 },
     { t: "14:00", kind: "spot", icon: "leaf", info: "gardens", title: "雲霧林 Cloud Forest・花穹 Flower Dome", q: "Cloud Forest Gardens by the Bay" },
     { t: "17:30", kind: "food", icon: "food", title: "晚餐・Jurassic Nest FoodHall", note: "Food court", q: "Jurassic Nest Gardens by the Bay", b: 20 },
@@ -331,7 +333,7 @@ const DAYS = [
   ]},
   { date: "2/7", week: "日", title: "小印度與烏節路", items: [
     { t: "08:30", kind: "food", icon: "food", title: "早餐・Zam Zam 印度煎餅", note: "就在蘇丹回教堂對面", q: "Zam Zam Restaurant Singapore", b: 12 },
-    { t: "10:00", kind: "spot", icon: "pin",  info: "kampong-glam", title: "蘇丹回教堂・哈芝巷", note: "印度、馬來街區受農曆年影響較小，店家多半照常營業", q: "Sultan Mosque Singapore" },
+    { t: "09:30", kind: "spot", icon: "pin",  info: "kampong-glam", title: "蘇丹回教堂・哈芝巷", note: "印度、馬來街區受農曆年影響較小，店家多半照常營業", q: "Sultan Mosque Singapore" },
     { t: "11:00", kind: "spot", icon: "pin",  info: "little-india", title: "小印度", note: "逛完沿著 Race Course Road 走到 Muthu's Curry 吃午餐", q: "Little India MRT Station Singapore" },
     { t: "12:00", kind: "food", icon: "food", title: "午餐・Muthu's Curry", note: "新加坡最有名的咖哩魚頭之一。138 Race Course Road，10:30–22:30，人均約 S$25", q: "Muthu's Curry, 138 Race Course Road, Singapore", b: 25 },
     { t: "14:30", kind: "spot", icon: "bag",  info: "orchard", title: "烏節路・ION Orchard・高島屋百貨公司", note: "下午點心", q: "ION Orchard" },
@@ -345,12 +347,12 @@ const DAYS = [
     { t: "18:30", kind: "food", icon: "food", info: "lau-pa-sat", title: "晚餐・老巴剎", note: "有點像夜市，沙嗲街晚上 7 點以後才開始擺攤", q: "Lau Pa Sat", b: 20 },
   ]},
   { date: "2/9", week: "二", title: "環球影城", items: [
-    { t: "08:30", kind: "food", icon: "food", title: "早餐", b: 8 },
+    { t: "08:00", kind: "food", icon: "food", title: "早餐・Toast Box Bugis Junction 店", note: "200 Victoria Street #01-67，07:30 開門。吃完從 Bugis 搭地鐵到 HarbourFront，再轉聖淘沙捷運", q: "Toast Box Bugis Junction, 200 Victoria Street, Singapore", b: 8 },
     { t: "10:00", kind: "spot", icon: "star", info: "uss", title: "環球影城", note: "玩一整天", q: "Universal Studios Singapore" },
     { t: "18:30", kind: "food", icon: "food", title: "晚餐・VIVO CITY", q: "VivoCity Singapore", b: 15 },
   ]},
   { date: "2/10", week: "三", title: "回台灣", items: [
-    { t: "08:00", kind: "food", icon: "food",  title: "早餐・Toast Box 白沙浮商業城店", note: "Bras Basah Complex, 231 Bain Street・7:30 開門・飯店步行約 5 分鐘", q: "Toast Box Bras Basah Complex, 231 Bain Street, Singapore", b: 8 },
+    { t: "08:00", kind: "food", icon: "food",  title: "早餐・Toast Box 或 亞坤（看哪家比較喜歡）", note: "Toast Box 白沙浮商業城店（Bras Basah Complex, 231 Bain Street，07:30 開門，飯店步行約 5 分鐘），或亞坤 Bugis Junction 店（200 Victoria Street）", maps: [["Toast Box", "Toast Box Bras Basah Complex, 231 Bain Street, Singapore"], ["亞坤", "Ya Kun Kaya Toast Bugis Junction, 200 Victoria Street, Singapore"]], b: 8 },
     { t: "10:00", kind: "spot", icon: "leaf",  info: "jewel", title: "Jewel 星耀樟宜", q: "Jewel Changi Airport" },
     { t: "12:00", kind: "food", icon: "food",  title: "午餐", b: 20 },
     { t: "14:25", kind: "fly",  icon: "plane", title: "SIN → TPE", note: "華航 CI754・14:25 起飛・19:05 抵達桃園 T1" },
@@ -368,7 +370,7 @@ DAYS.forEach((d, i) => {
       <div class="t">${it.t}</div>
       <div class="ic"><svg class="icon"><use href="#i-${it.icon}"/></svg></div>
       <div class="txt"><div class="title">${it.title}</div>${it.note ? `<div class="note">${it.note}</div>` : ""}${it.info ? `<a class="info-link" href="2027SIN/${it.info}.html">📖 景點介紹</a>` : ""}${it.b ? `<div class="note budget">💰 約 S$${it.b}／人<span class="twd" data-sgd="${it.b}"></span></div>` : ""}</div>
-      ${it.q ? `<a class="map" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(it.q)}"><svg class="icon"><use href="#i-nav"/></svg>地圖</a>` : "<span></span>"}
+      ${it.maps ? `<div class="maps">${it.maps.map(([lb, q]) => `<a class="map" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(q)}"><svg class="icon"><use href="#i-nav"/></svg>${lb}</a>`).join("")}</div>` : it.q ? `<a class="map" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(it.q)}"><svg class="icon"><use href="#i-nav"/></svg>地圖</a>` : "<span></span>"}
     </li>`).join("");
   main.insertAdjacentHTML("beforeend", `
     <section class="day" id="${id}">
