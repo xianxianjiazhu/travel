@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="icon.png">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>旅行計畫總覽</title>
+<style>
+:root {
+  --bg: #fafaf8;
+  --card: #ffffff;
+  --text: #1f2328;
+  --muted: #6b7280;
+  --line: #e7e5e0;
+  --accent: #d9485f;
+  --food: #3f8f5a;
+  --spot: #3b6fd8;
+  --move: #c27a2c;
+  --stay: #7a5bc4;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", system-ui, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+}
+a { color: inherit; text-decoration: none; }
+.wrap { max-width: 880px; margin: 0 auto; padding: 0 20px; }
+.icon { width: 20px; height: 20px; flex: none; stroke: currentColor; fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+
+header.site { padding: 56px 0 28px; }
+header.site .eyebrow { display: flex; align-items: center; gap: 8px; color: var(--muted); font-size: 14px; letter-spacing: .08em; }
+header.site h1 { margin: 8px 0 4px; font-size: 32px; font-weight: 700; letter-spacing: .02em; }
+header.site p { margin: 0; color: var(--muted); }
+
+.back { display: inline-flex; align-items: center; gap: 6px; color: var(--muted); font-size: 14px; margin-top: 24px; }
+.back:hover { color: var(--text); }
+
+/* Overview */
+.section-title { display: flex; align-items: center; gap: 8px; font-size: 15px; color: var(--muted); margin: 32px 0 12px; font-weight: 500; }
+.trips { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 16px; }
+.trip {
+  display: block; background: var(--card); border: 1px solid var(--line); border-radius: 16px;
+  padding: 22px; transition: transform .15s, box-shadow .15s;
+}
+a.trip:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(0,0,0,.06); }
+.trip .flag { font-size: 28px; line-height: 1; }
+.trip h3 { margin: 14px 0 2px; font-size: 20px; }
+.trip .meta { display: flex; align-items: center; gap: 6px; color: var(--muted); font-size: 14px; }
+.trip .tag { display: inline-block; margin-top: 14px; font-size: 12px; padding: 3px 10px; border-radius: 999px; background: #fdecef; color: var(--accent); }
+.trip.placeholder { border-style: dashed; color: var(--muted); display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 170px; gap: 8px; }
+
+/* Flights */
+.flights { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+.flight { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 20px; }
+.flight .label { display: flex; align-items: center; gap: 6px; font-size: 13px; color: var(--muted); }
+.flight .route { display: flex; align-items: center; justify-content: space-between; margin-top: 12px; }
+.flight .pt { text-align: center; }
+.flight .code { font-size: 26px; font-weight: 700; letter-spacing: .04em; }
+.flight .time { font-size: 15px; }
+.flight .term { font-size: 12px; color: var(--muted); }
+.flight .mid { flex: 1; display: flex; align-items: center; gap: 6px; margin: 0 12px; color: var(--muted); }
+.flight .mid::before, .flight .mid::after { content: ""; flex: 1; border-top: 1px dashed var(--line); }
+
+/* Day nav */
+.daynav { position: sticky; top: 0; z-index: 5; background: rgba(250,250,248,.92); backdrop-filter: blur(6px); border-bottom: 1px solid var(--line); margin-top: 8px; }
+.daynav .wrap { display: flex; gap: 6px; overflow-x: auto; padding-top: 10px; padding-bottom: 10px; }
+.daynav a { flex: none; font-size: 14px; padding: 6px 14px; border-radius: 999px; border: 1px solid var(--line); background: var(--card); }
+.daynav a:hover { border-color: var(--text); }
+
+/* Days */
+.day { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 22px 22px 10px; margin-bottom: 18px; scroll-margin-top: 70px; }
+.day-head { display: flex; align-items: baseline; gap: 12px; margin-bottom: 10px; }
+.day-head .num { font-size: 13px; color: var(--accent); font-weight: 600; letter-spacing: .06em; }
+.day-head h2 { margin: 0; font-size: 20px; }
+.day-head .sub { color: var(--muted); font-size: 14px; }
+.items { list-style: none; margin: 0; padding: 0; }
+.item { display: grid; grid-template-columns: 100px 36px 1fr auto; gap: 10px; align-items: start; padding: 10px 0; border-top: 1px solid #f1efeb; }
+.item:first-child { border-top: none; }
+.item .t { color: var(--muted); font-size: 14px; font-variant-numeric: tabular-nums; padding-top: 6px; }
+.item .ic { width: 34px; height: 34px; border-radius: 10px; display: grid; place-items: center; }
+.item .ic .icon { width: 18px; height: 18px; }
+.item .txt { padding-top: 5px; }
+.item .title { font-weight: 500; }
+.item .note { color: var(--muted); font-size: 13px; }
+.k-food .ic { background: #e9f5ec; color: var(--food); }
+.k-spot .ic { background: #e8effc; color: var(--spot); }
+.k-move .ic { background: #fbf1e4; color: var(--move); }
+.k-fly  .ic { background: #fdecef; color: var(--accent); }
+.k-stay .ic { background: #f0ebfa; color: var(--stay); }
+.item .map { display: inline-flex; align-items: center; gap: 4px; margin-top: 4px; font-size: 12px; color: var(--spot); border: 1px solid #d6e1f7; border-radius: 999px; padding: 4px 10px; white-space: nowrap; }
+.item .map .icon { width: 13px; height: 13px; }
+.item .map:hover { background: #e8effc; }
+.k-move .title { color: var(--muted); font-weight: 400; }
+
+.legend { display: flex; flex-wrap: wrap; gap: 14px; font-size: 13px; color: var(--muted); margin: 4px 0 16px; }
+.legend span { display: inline-flex; align-items: center; gap: 6px; }
+.legend i { width: 10px; height: 10px; border-radius: 3px; display: inline-block; }
+
+.notes { background: #fffbea; border: 1px solid #f3e6a8; border-radius: 12px; padding: 14px 18px; font-size: 13px; color: #6b5a1a; margin: 8px 0 0; }
+.notes ul { margin: 6px 0 0; padding-left: 18px; }
+
+footer { color: var(--muted); font-size: 13px; text-align: center; padding: 40px 0 56px; }
+
+@media (max-width: 560px) {
+  header.site h1 { font-size: 26px; }
+  .item { grid-template-columns: 64px 34px 1fr auto; gap: 8px; }
+  .item .t { font-size: 12px; }
+}
+.sgflag { width: 1.2em; height: .8em; border-radius: 3px; box-shadow: 0 0 0 1px #e7e5e0; vertical-align: -0.05em; margin-right: .2em; }
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></symbol>
+  <symbol id="i-cal" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></symbol>
+  <symbol id="i-plane" viewBox="0 0 24 24"><path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-map" viewBox="0 0 24 24"><path d="M14.1 6.3 9.9 4.2a2 2 0 0 0-1.8 0L3.6 6.4A1 1 0 0 0 3 7.3v12.1a1 1 0 0 0 1.4.9l3.7-1.9a2 2 0 0 1 1.8 0l4.2 2.1a2 2 0 0 0 1.8 0l4.5-2.2a1 1 0 0 0 .6-.9V5.3a1 1 0 0 0-1.4-.9l-3.7 1.9a2 2 0 0 1-1.8 0Z"/><path d="M15 5.8v15M9 3.2v15"/></symbol>
+</svg>
+
+<div class="wrap">
+  <header class="site">
+    <div class="eyebrow"><svg class="icon"><use href="#i-globe"/></svg>MY TRIPS</div>
+    <h1>旅行計畫總覽</h1>
+    <p>去過的、要去的，都記在這裡。</p>
+  </header>
+
+  <div class="section-title"><svg class="icon"><use href="#i-plane"/></svg>即將出發</div>
+  <div class="trips">
+    <!-- 新增旅程：複製下面這個 <a class="trip"> 區塊，改連結、國旗、名稱、日期即可 -->
+    <a class="trip" href="2027SIN.HTML">
+      <div class="flag"><svg class="sgflag" style="width:42px;height:28px;margin:0" viewBox="0 0 30 20" aria-label="新加坡國旗"><rect width="30" height="10" fill="#EF3340"/><rect y="10" width="30" height="10" fill="#fff"/><circle cx="7" cy="5" r="3.6" fill="#fff"/><circle cx="8.4" cy="5" r="3.6" fill="#EF3340"/><g fill="#fff"><circle cx="10.2" cy="3" r=".6"/><circle cx="8.8" cy="4.1" r=".6"/><circle cx="11.6" cy="4.1" r=".6"/><circle cx="9.3" cy="5.8" r=".6"/><circle cx="11.1" cy="5.8" r=".6"/></g></svg></div>
+      <h3>新加坡</h3>
+      <div class="meta"><svg class="icon"><use href="#i-cal"/></svg>2027 / 2 / 5 – 2 / 10 · 6 天 5 夜</div>
+      <div class="meta"><svg class="icon"><use href="#i-map"/></svg>魚尾獅・濱海灣花園・環球影城</div>
+      <span class="tag">2027 年 2 月</span>
+    </a>
+
+    <div class="trip placeholder">
+      <svg class="icon"><use href="#i-plus"/></svg>
+      <div>下一趟旅程</div>
+    </div>
+  </div>
+</div>
+
+<footer>Travel Notes</footer>
+</body>
+</html>
