@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" type="image/png" href="../favicon.png">
+<link rel="apple-touch-icon" href="../icon.png">
+<title>全家 FamilyMart｜函館 2027</title>
+<style>
+:root{--bg:#fafaf8;--card:#fff;--text:#1f2328;--muted:#6b7280;--line:#e7e5e0;--accent:#d9485f;--spot:#3b6fd8;--food:#3f8f5a}
+*{box-sizing:border-box}body{margin:0;font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.7}
+a{color:inherit;text-decoration:none}.wrap{max-width:760px;margin:0 auto;padding:0 20px}
+.icon{width:18px;height:18px;flex:none;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.back{display:inline-flex;align-items:center;gap:6px;color:var(--muted);font-size:14px;margin-top:24px}.back:hover{color:var(--text)}
+header{padding:40px 0 20px}header .emoji{font-size:44px;line-height:1}header h1{margin:12px 0 2px;font-size:28px}header .en{color:var(--muted);font-size:15px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.chip{font-size:13px;padding:3px 12px;border-radius:999px;background:#fdecef;color:var(--accent)}
+.lead{font-size:16px;margin:8px 0 24px}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-bottom:24px}
+.fact{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.fact .k{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--muted)}.fact .v{margin-top:4px;font-size:15px}
+h2{display:flex;align-items:center;gap:8px;font-size:17px;margin:28px 0 10px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:6px 20px}
+.card ul{list-style:none;margin:0;padding:0}.card li{padding:12px 0;border-top:1px solid #f1efeb}.card li:first-child{border-top:none}
+.card b{display:block}.card span{color:var(--muted);font-size:14px}
+.tips{background:#fffbea;border:1px solid #f3e6a8;border-radius:12px;padding:12px 18px;font-size:14px;color:#6b5a1a}.tips ul{margin:4px 0;padding-left:18px}
+.warn{background:#fdecef;border:1px solid #f5c2cb;color:#8a2333;border-radius:12px;padding:12px 18px;font-size:14px;margin-bottom:20px}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin:24px 0}
+.btn{display:inline-flex;align-items:center;gap:6px;font-size:14px;padding:8px 16px;border-radius:999px;border:1px solid var(--line);background:var(--card)}.btn:hover{border-color:var(--text)}
+.btn.primary{color:var(--spot);border-color:#d6e1f7}
+.where{display:inline-block;font-size:12px;color:var(--food);background:#e9f5ec;border-radius:999px;padding:1px 10px;margin-top:4px}
+.price{float:right;font-size:13px;color:var(--muted)}
+footer{color:var(--muted);font-size:13px;text-align:center;padding:36px 0 50px}
+.small{font-size:12px;color:var(--muted)}
+.mapimg{display:block;width:100%;max-width:520px;margin:0 auto 24px;border-radius:14px;border:1px solid var(--line)}
+.shot{display:block;width:100%;border-radius:14px;border:1px solid var(--line);margin:0 0 16px}
+.must{display:inline-block;font-size:12px;color:#fff;background:var(--accent);border-radius:999px;padding:0 10px;margin-left:6px;vertical-align:2px}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="i-back" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></symbol>
+<symbol id="i-pin" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></symbol>
+<symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></symbol>
+<symbol id="i-ticket" viewBox="0 0 24 24"><path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"/><path d="M13 5v2M13 17v2M13 11v2"/></symbol>
+<symbol id="i-train" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="16" rx="2"/><path d="M4 11h16M12 3v8M8 19l-2 3M18 22l-2-3M8 15h0M16 15h0"/></symbol>
+<symbol id="i-hour" viewBox="0 0 24 24"><path d="M5 22h14M5 2h14M17 22v-4.2a2 2 0 0 0-.6-1.4L12 12l-4.4 4.4a2 2 0 0 0-.6 1.4V22M7 2v4.2a2 2 0 0 0 .6 1.4L12 12l4.4-4.4a2 2 0 0 0 .6-1.4V2"/></symbol>
+<symbol id="i-star" viewBox="0 0 24 24"><path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3Z"/></symbol>
+<symbol id="i-nav" viewBox="0 0 24 24"><path d="m3 11 19-9-9 19-2-8-8-2z"/></symbol>
+<symbol id="i-link" viewBox="0 0 24 24"><path d="M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></symbol>
+<symbol id="i-gift" viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7M7.5 8a2.5 2.5 0 0 1 0-5C10 3 12 8 12 8s2-5 4.5-5a2.5 2.5 0 0 1 0 5"/></symbol>
+</svg>
+<div class="wrap">
+<a class="back" href="../2027HKD.HTML"><svg class="icon"><use href="#i-back"/></svg>回到函館行程</a>
+<header><div class="emoji">🏪</div><h1>全家 FamilyMart</h1><div class="en">FamilyMart Japan</div><div class="chips"><span class="chip">甜點＆伴手禮</span></div></header>
+<p class="lead">全家招牌 Famichiki 炸雞一定要吃，甜點和奶油系列也很受歡迎。</p>
+
+<h2>🍗 熱食</h2><div class="card"><ul><li><span class=price>¥248</span><b>Famichiki 無骨炸雞（ファミチキ）</b><span>全家代表美食，外皮酥脆、雞肉多汁。</span></li><li><span class=price>¥258</span><b>Famichiki 赤辣炸雞（レッド）</b><span>招牌炸雞的辣味版。</span></li><li><b>黑松露風味 Famichiki</b><span>招牌炸雞配黑松露風味。</span></li><li><span class=price>¥220</span><b>香辣炸雞（スパイシーチキン）</b><span>香料味濃，重口味必吃。</span></li><li><span class=price>¥198</span><b>酥脆炸雞胸肉（クリスピーチキン）</b><span>蒜香醬油調味，雞胸口感清爽。</span></li><li><span class=price>¥268</span><b>黑胡椒烤雞胸肉</b><span>高蛋白輕食。</span></li><li><b>炭火鹽烤雞腿肉串</b><span>居酒屋風味，鹽味帶出雞肉鮮甜。</span></li><li><span class=price>¥189</span><b>日式雞肉丸串</b><span>口感紮實，適合當點心。</span></li><li><span class=price>¥180</span><b>日式唐揚炸雞串</b><span>一口一塊，方便邊走邊吃。</span></li><li><b>極旨焦香醬油黑豬肉包</b><span>冬季熱食推薦。</span></li></ul></div><h2>🍮 甜點</h2><div class="card"><ul><li><span class=price>¥360</span><b>舒芙蕾布丁（スフレ・プリン）</b><span>上層蓬鬆起司舒芙蕾，下層滑嫩卡士達布丁。</span></li><li><span class=price>¥248</span><b>爆量鮮奶油滑嫩布丁</b><span>濃厚奶油系列。</span></li><li><span class=price>¥178</span><b>北海道牛乳卡士達鯛魚燒</b><span>Q 彈外皮配濃郁卡士達。</span></li><li><span class=price>¥298</span><b>雙重奶油巧克力閃電泡芙</b><span>鮮奶油加卡士達雙重內餡。</span></li><li><span class=price>¥270</span><b>生巧克力可麗餅</b><span>柔軟餅皮包生巧克力和鮮奶油。</span></li><li><span class=price>¥238</span><b>生可麗露奶油棒</b><span>可麗露香氣外皮配奶油夾心。</span></li><li><b>Pierre Hermé 監修咖啡閃電泡芙</b><span>聯名甜點，咖啡控必買。</span></li><li><b>鮮奶油麵包（ホイップクリームパン）</b><span>人氣麵包。</span></li></ul></div><h2>🍙 飯糰・飲品</h2><div class="card"><ul><li><span class=price>¥235</span><b>紅鮭魚手卷飯糰</b><span>經典日式鮭魚飯糰，早餐、宵夜都適合。</span></li><li><b>FAMIMA CAFÉ 現打冰沙（フラッペ）</b><span>使用店內咖啡機注入牛奶製作，口味依季節更換。</span></li></ul></div>
+
+<h2>💡 小提醒</h2><div class="tips"><ul><li>熱食和肉類（肉包、炸雞、含肉的便當）只能在日本吃，台灣禁止旅客帶肉製品入境。</li><li>部分是季節或期間限定商品，各店可能沒有。</li><li>早餐吃便利商店的日子（4/24、4/26、4/27）可以輪流吃。</li></ul></div>
+
+<p class="small">開放時間與票價可能調整，出發前請以官網為準。</p>
+</div>
+<footer>Hakodate · Apr 2027</footer>
+</body>
+</html>
