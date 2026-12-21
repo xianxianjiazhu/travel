@@ -237,23 +237,23 @@ footer { color: var(--muted); font-size: 13px; text-align: center; padding: 40px
     <div class="flight">
       <div class="label"><svg class="icon"><use href="#i-plane"/></svg>去程 · 4/23（五）· 虎航 IT236</div>
       <div class="route">
-        <div class="pt"><div class="code">TPE</div><div class="time">06:45</div><div class="term">桃園 第一航廈</div></div>
+        <div class="pt"><div class="code">TPE</div><div class="time">07:00</div><div class="term">桃園 第一航廈</div></div>
         <div class="mid"><svg class="icon"><use href="#i-plane"/></svg></div>
-        <div class="pt"><div class="code">HKD</div><div class="time">11:10</div><div class="term">函館機場</div></div>
+        <div class="pt"><div class="code">HKD</div><div class="time">11:30</div><div class="term">函館機場</div></div>
       </div>
       <a class="gate" target="_blank" rel="noopener" href="https://www.taoyuan-airport.com/flight_depart?k=IT236&time=all"><svg class="icon"><use href="#i-nav"/></svg>查登機門（桃園機場航班動態）</a>
     </div>
     <div class="flight">
       <div class="label"><svg class="icon"><use href="#i-plane"/></svg>回程 · 4/28（三）· 虎航 IT237</div>
       <div class="route">
-        <div class="pt"><div class="code">HKD</div><div class="time">12:20</div><div class="term">函館機場</div></div>
+        <div class="pt"><div class="code">HKD</div><div class="time">12:30</div><div class="term">函館機場</div></div>
         <div class="mid"><svg class="icon"><use href="#i-plane"/></svg></div>
-        <div class="pt"><div class="code">TPE</div><div class="time">16:00</div><div class="term">桃園 第一航廈</div></div>
+        <div class="pt"><div class="code">TPE</div><div class="time">15:45</div><div class="term">桃園 第一航廈</div></div>
       </div>
       <a class="gate" target="_blank" rel="noopener" href="https://www.hokkaido-airports.com/zh-CHT/hakodate/"><svg class="icon"><use href="#i-nav"/></svg>函館機場航班資訊</a>
     </div>
   </div>
-  <div class="small" style="margin-top:8px">航班編號是依函館機場時刻表對應的，請以訂位紀錄為準。</div>
+  <div class="small" style="margin-top:8px">星宇航班編號是依函館機場時刻表對應的，請以訂位紀錄為準；虎航為訂位紀錄上的時間。</div>
 
   <div class="section-title"><svg class="icon"><use href="#i-bed"/></svg>住宿資訊</div>
   <div class="flight hotel">
@@ -342,7 +342,7 @@ footer { color: var(--muted); font-size: 13px; text-align: center; padding: 40px
     <li><div class="ico">🔌</div><div><b>插頭 A 型・100V</b><span>跟台灣一樣，不用轉接頭。</span></div></li>
     <li><div class="ico">🕘</div><div><b>時差 +1 小時</b><span>日本比台灣快 1 小時。</span></div></li>
     <li><div class="ico">🚋</div><div><b>市電・巴士一日券</b><span>景點多沿著函館市電，買一日券較划算；路線用 Google 地圖查即可。</span></div></li>
-    <li><div class="ico">✈️</div><div><b>機場 ↔ 函館車站</b><span>機場巴士約 20 分鐘到函館車站，中途停湯之川溫泉。</span></div></li>
+    <li><div class="ico">✈️</div><div><b>機場 ↔ 函館車站</b><span>機場巴士 ¥700，約 20 分鐘到函館車站，中途停湯之川溫泉。</span></div></li>
     <li><div class="ico">🌸</div><div><b>櫻花季</b><span>函館櫻花平年約 4 月下旬開花，近年常提早，4/23–28 很有機會遇到滿開。出發前看氣象廳開花預報。</span></div></li>
   </ul>
 </div>
@@ -351,7 +351,7 @@ footer { color: var(--muted); font-size: 13px; text-align: center; padding: 40px
   <div class="notes">
     <strong>備註</strong>
     <ul>
-      <li>每日行程依星宇班次排；搭虎航的朋友 4/23 上午就到函館、4/28 中午就要起飛，前後要自己調整。</li>
+      <li>每日行程依星宇班次排；搭虎航的朋友 4/23 11:30 就到函館、4/28 12:30 就要起飛，前後要自己調整。</li>
       <li>各項目的結束時間是依行程表格子估算的，僅供參考。</li>
       <li>右側 <b>地圖</b> 按鈕會用 Google 地圖從你目前位置導航到該地點。</li>
     </ul>
@@ -366,9 +366,9 @@ footer { color: var(--muted); font-size: 13px; text-align: center; padding: 40px
 // b: 餐費預估（每人，日圓 JPY）
 // kind: food 餐食 / spot 景點 / move 交通 / stay 住宿 / fly 航班
 const DAYS = [
-  { date: "4/23", tr: 600, trn: "機場巴士", week: "五", title: "抵達函館", items: [
-    { t: "12:30", kind: "fly",  icon: "plane", title: "TPE → HKD", note: "星宇 JX860・12:30 起飛・16:45 抵達函館（虎航 IT236・06:45 起飛・11:10 抵達）" },
-    { t: "17:00", kind: "stay", icon: "bed",   title: "前往飯店・函館普樂美雅凱賓總統酒店", note: "機場巴士到函館站約 20 分鐘，飯店在車站旁", q: "Premier Hotel Cabin President Hakodate, 14-10 Wakamatsucho, Hakodate" },
+  { date: "4/23", tr: 700, trn: "機場巴士", week: "五", title: "抵達函館", items: [
+    { t: "12:30", kind: "fly",  icon: "plane", title: "TPE → HKD", note: "星宇 JX860・12:30 起飛・16:45 抵達函館（虎航 IT236・07:00 起飛・11:30 抵達）" },
+    { t: "17:00", kind: "stay", icon: "bed",   title: "前往飯店・函館普樂美雅凱賓總統酒店", note: "機場巴士 ¥700，到函館站約 20 分鐘，飯店在車站旁", q: "Premier Hotel Cabin President Hakodate, 14-10 Wakamatsucho, Hakodate" },
     { t: "18:30", kind: "food", icon: "food",  info: "daimon", title: "晚餐・大門橫丁", q: "大門横丁 函館", b: 3000 },
   ]},
   { date: "4/24", tr: 600, trn: "市電一日券", week: "六", title: "元町坡道與函館山夜景", items: [
@@ -423,14 +423,14 @@ const DAYS = [
     { t: "18:30", kind: "spot", icon: "bag",  info: "mihara", title: "唐吉軻德", note: "晚餐後逛到約 20:00，滿 ¥5,000 可免稅（帶護照）。記得留時間走到亀田支所前搭末班車", q: "MEGAドン・キホーテ 函館店" },
     { t: "20:12", kind: "move", icon: "move", info: "@bus", title: "巴士 55F 系統回飯店・亀田支所前上車（末班車）", note: "⚠️ 20:12 是最後一班，請提早 10 分鐘到站牌；錯過就搭計程車（2 台，約 15–20 分鐘）", q: "亀田支所前 バス停 函館" },
   ]},
-  { date: "4/28", tr: 600, trn: "機場巴士", week: "三", title: "回台灣", items: [
-    { t: "08:00", kind: "food", icon: "food",  title: "早餐・飯店" },
+  { date: "4/28", tr: 700, trn: "機場巴士", week: "三", title: "回台灣", items: [
+    { t: "08:00", kind: "food", icon: "food",  title: "早餐・飯店", note: "現場購買", b: 2800 },
     { t: "09:00", kind: "stay", icon: "bed",   title: "整理行李・退房・寄放行李" },
     { t: "10:00", kind: "spot", icon: "bag",   info: "shops", infoLabel: "🎁 伴手禮清單", title: "JR 函館站周邊逛街・買伴手禮", note: "站內和周邊有 Snaffle's、KING BAKE 吐司脆餅、魷魚仙貝等；要冷藏的起司蛋糕今天買最剛好", q: "函館駅" },
     { t: "12:00", kind: "food", icon: "food",  title: "午餐・函館鹽拉麵 Shinano", q: "函館塩ラーメン しなの", b: 1000 },
-    { t: "13:00", kind: "move", icon: "move",  title: "前往機場", note: "機場巴士約 20 分鐘" },
+    { t: "13:00", kind: "move", icon: "move",  title: "前往機場", note: "機場巴士 ¥700，約 20 分鐘" },
     { t: "13:30", kind: "spot", icon: "bag",   info: "shops", infoLabel: "🎁 伴手禮清單", title: "逛機場・下午茶・買伴手禮", note: "機場有六花亭、ROYCE'、Petite Merveille、Trappist 修道院奶油餅乾、魷魚仙貝、いかめし魷魚飯", q: "函館空港" },
-    { t: "17:45", kind: "fly",  icon: "plane", title: "HKD → TPE", note: "星宇 JX861・17:45 起飛・20:55 抵達桃園 T1（虎航 IT237 是 12:20 起飛・16:00 抵達）" },
+    { t: "17:45", kind: "fly",  icon: "plane", title: "HKD → TPE", note: "星宇 JX861・17:45 起飛・20:55 抵達桃園 T1（虎航 IT237 是 12:30 起飛・15:45 抵達）" },
   ]},
 ];
 
