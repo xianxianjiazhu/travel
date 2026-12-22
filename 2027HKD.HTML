@@ -379,7 +379,7 @@ const DAYS = [
     { t: "08:00", kind: "food", icon: "food", info: "@conv", title: "早餐・便利商店", b: 600 },
     { t: "09:00", kind: "move", icon: "move", title: "市電 函館站前 → 末廣町" },
     { t: "09:30", kind: "spot", icon: "pin",  info: "soma", title: "舊相馬合名會社（只看外觀）", note: "現在仍是公司辦公室，內部不開放，拍外觀約 10–15 分鐘", q: "相馬株式会社 函館市大町" },
-    { t: "09:45", kind: "spot", icon: "pin",  info: "kokaido", title: "舊函館區公會堂", note: "逛到 11:00，時間比較充裕，可以租復古洋裝拍照", tk: 300, q: "旧函館区公会堂" },
+    { t: "09:45", kind: "spot", icon: "pin",  info: "kokaido", pass: 1, title: "舊函館區公會堂", note: "逛到 11:00，時間比較充裕，可以租復古洋裝拍照", q: "旧函館区公会堂" },
     { t: "11:00", kind: "spot", icon: "pin",  info: "churches", title: "元町教會群", q: "函館ハリストス正教会" },
     { t: "11:30", kind: "spot", icon: "pin",  info: "hachimanzaka", title: "八幡坂・HAKODATE MATCHA STAND", note: "抹茶店 11:00–16:00，不定休", q: "八幡坂 函館" },
     { t: "12:30", kind: "food", icon: "food", title: "午餐・幸運小丑漢堡 Marina 末廣店", note: "函館限定漢堡，招牌是中華雞腿堡", q: "ラッキーピエロ マリーナ末広店", b: 1200 },
@@ -387,9 +387,9 @@ const DAYS = [
     { t: "16:30", kind: "spot", icon: "pin",  info: "jujigai", title: "十字街", q: "函館市地域交流まちづくりセンター" },
     { t: "17:00", kind: "food", icon: "food", title: "晚餐・五島軒本店 雪河亭", note: "1879 年創業的老洋食館，招牌是咖哩。選 1 樓「休息室」：不收預約、現場先到先坐，17:00 一開門就到最穩。想保證座位的話，2 樓餐廳要提前 5 天線上訂套餐（0138-23-1106）", q: "五島軒本店 レストラン雪河亭", b: 3500 },
     { t: "18:30", kind: "move", icon: "move", title: "步行前往函館山纜車站" },
-    { t: "19:00", kind: "spot", icon: "star", info: "hakodateyama", title: "函館山纜車・百萬夜景", tk: 1800, q: "函館山ロープウェイ 山麓駅" },
+    { t: "19:00", kind: "spot", icon: "star", info: "hakodateyama", pass: 7, title: "函館山纜車・百萬夜景", q: "函館山ロープウェイ 山麓駅" },
   ]},
-  { date: "4/25", tr: 600, trn: "市電一日券", week: "日", title: "朝市・柯南電影・湯之川", items: [
+  { date: "4/25", tr: 0, trn: "市電一日券（特級套票內含）", trPass: 1, week: "日", title: "朝市・柯南電影・湯之川", items: [
     { t: "08:00", kind: "food", icon: "food", info: "asaichi", title: "早餐・函館朝市 きくよ食堂", q: "きくよ食堂 本店 函館", b: 2500 },
     { t: "09:30", kind: "move", icon: "move", title: "步行或市電" },
     { t: "10:00", kind: "spot", icon: "star", title: "シネマ太陽函館・柯南 M30 電影", tk: 2000, note: "《名探偵柯南 ふたりの名探偵（シャーロック）》2027/4/16 上映，日文原音", q: "シネマ太陽函館" },
@@ -402,7 +402,7 @@ const DAYS = [
   { date: "4/26", tr: 600, trn: "市電一日券", week: "一", title: "五稜郭賞櫻", items: [
     { t: "08:00", kind: "food", icon: "food", info: "@conv", title: "早餐・便利商店", b: 600 },
     { t: "09:00", kind: "move", icon: "move", title: "市電 → 五稜郭公園前" },
-    { t: "09:30", kind: "spot", icon: "star", info: "goryokaku-tower", title: "五稜郭塔", tk: 1000, q: "五稜郭タワー" },
+    { t: "09:30", kind: "spot", icon: "star", info: "goryokaku-tower", pass: 4, title: "五稜郭塔", q: "五稜郭タワー" },
     { t: "10:45", kind: "food", icon: "food", title: "午餐・四季海鮮 旬花", note: "五稜郭塔 2F，11:00 開門。只能電話預約，所以逛完塔 10:45 先去門口排隊", q: "四季海鮮 旬花 函館", b: 2500 },
     { t: "12:00", kind: "spot", icon: "leaf", info: "goryokaku-park", title: "五稜郭公園賞櫻", q: "五稜郭公園" },
     { t: "13:00", kind: "spot", icon: "pin",  info: "bugyosho", title: "箱館奉行所", tk: 500, q: "箱館奉行所" },
@@ -450,29 +450,29 @@ DAYS.forEach((d, i) => {
     <li class="item k-${it.kind}">
       <div class="t">${it.t}</div>
       <div class="ic"><svg class="icon"><use href="#i-${it.icon}"/></svg></div>
-      <div class="txt"><div class="title">${it.title}</div>${it.note ? `<div class="note">${it.note}</div>` : ""}${it.info === "@conv" ? `<a class="info-link" href="#souvenirs">🏪 便利商店必吃清單</a>` : it.info === "@bus" ? `<a class="info-link" href="#bus">🚌 巴士時刻表</a>` : it.info ? `<a class="info-link" href="2027HKD/${it.info}.html">${it.infoLabel || "📖 景點介紹"}</a>` : ""}${it.info2 ? `　<a class="info-link" href="2027HKD/${it.info2}.html">${it.info2Label}</a>` : ""}${it.b ? `<div class="note budget">💰 約 ¥${it.b.toLocaleString()}／人<span class="twd" data-jpy="${it.b}"></span></div>` : ""}${it.tk ? `<div class="note budget">🎟️ 門票約 ¥${it.tk.toLocaleString()}／人<span class="twd" data-jpy="${it.tk}"></span></div>` : ""}</div>
+      <div class="txt"><div class="title">${it.title}</div>${it.note ? `<div class="note">${it.note}</div>` : ""}${it.info === "@conv" ? `<a class="info-link" href="#souvenirs">🏪 便利商店必吃清單</a>` : it.info === "@bus" ? `<a class="info-link" href="#bus">🚌 巴士時刻表</a>` : it.info ? `<a class="info-link" href="2027HKD/${it.info}.html">${it.infoLabel || "📖 景點介紹"}</a>` : ""}${it.info2 ? `　<a class="info-link" href="2027HKD/${it.info2}.html">${it.info2Label}</a>` : ""}${it.b ? `<div class="note budget">💰 約 ¥${it.b.toLocaleString()}／人<span class="twd" data-jpy="${it.b}"></span></div>` : ""}${it.pass ? `<div class="note budget">🎫 函館特級套票 ${it.pass} 點</div>` : ""}${it.tk ? `<div class="note budget">🎟️ 門票約 ¥${it.tk.toLocaleString()}／人<span class="twd" data-jpy="${it.tk}"></span></div>` : ""}</div>
       ${it.q ? mapA(it.q, "地圖") : "<span></span>"}
     </li>`).join("");
   main.insertAdjacentHTML("beforeend", `
     <section class="day" id="${id}">
       <div class="day-head"><span class="num">DAY ${i + 1}</span><h2>${d.date}（${d.week}）${d.title}</h2></div>
-      ${dayAll ? `<div class="day-budget">今日約 ¥${dayAll.toLocaleString()}／人<span class="twd" data-jpy="${dayAll}"></span>・餐費 ¥${dayB.toLocaleString()}${dayT ? `・門票 ¥${dayT.toLocaleString()}` : ""}${d.tr ? `・交通 ¥${d.tr.toLocaleString()}（${d.trn}）` : ""}${d.tx ? `・計程車 ¥${d.tx.toLocaleString()}（${d.txn}）` : ""}</div>` : ""}
+      ${dayAll ? `<div class="day-budget">今日約 ¥${dayAll.toLocaleString()}／人<span class="twd" data-jpy="${dayAll}"></span>・餐費 ¥${dayB.toLocaleString()}${dayT ? `・門票 ¥${dayT.toLocaleString()}` : ""}${d.tr ? `・交通 ¥${d.tr.toLocaleString()}（${d.trn}）` : d.trPass ? `・交通：${d.trn}` : ""}${d.tx ? `・計程車 ¥${d.tx.toLocaleString()}（${d.txn}）` : ""}</div>` : ""}
       <ul class="items">${rows}</ul>
     </section>`);
 });
+const PASS_PRICE = 3700; // 函館特級套票（2026 年版價格，2027 年版待公布）
 const ALL = DAYS.flatMap(d => d.items);
-const SUM_FOOD = ALL.reduce((a, x) => a + (x.b || 0), 0), SUM_TK = ALL.reduce((a, x) => a + (x.tk || 0), 0), SUM_TR = DAYS.reduce((a, d) => a + (d.tr || 0), 0), SUM_TX = DAYS.reduce((a, d) => a + (d.tx || 0), 0);
+const SUM_FOOD = ALL.reduce((a, x) => a + (x.b || 0), 0), SUM_TK = ALL.reduce((a, x) => a + (x.tk || 0), 0) + PASS_PRICE, SUM_TR = DAYS.reduce((a, d) => a + (d.tr || 0), 0), SUM_TX = DAYS.reduce((a, d) => a + (d.tx || 0), 0);
 const TOTAL_B = SUM_FOOD + SUM_TK + SUM_TR + SUM_TX;
 document.getElementById("bd-total").textContent = "約 ¥" + TOTAL_B.toLocaleString();
 document.getElementById("bd-twd").dataset.jpy = TOTAL_B;
-document.getElementById("bd-split").innerHTML = [["🍴 餐費", SUM_FOOD], ["🎟️ 門票・電影", SUM_TK], ["🚋 交通（市電、巴士）", SUM_TR], ["🚕 計程車（6 人分攤）", SUM_TX]]
+document.getElementById("bd-split").innerHTML = [["🍴 餐費", SUM_FOOD], ["🎟️ 門票（含特級套票 ¥3,700）", SUM_TK], ["🚋 交通（市電、巴士）", SUM_TR], ["🚕 計程車（6 人分攤）", SUM_TX]]
   .map(([k, v]) => `<li><span>${k}</span><b>¥${v.toLocaleString()}<span class="twd" data-jpy="${v}"></span></b></li>`).join("");
 
 // ===== 票券：status 可填 "todo"（未購買）/ "done"（已購買）/ "free"（免費・現場買）
 const TICKETS = [
+  { name: "函館特級套票 2027 年版", when: "4/24–4/26", status: "todo", note: "12 點＋市電一日券：纜車 7 點、五稜郭塔 4 點、舊函館區公會堂 1 點，市電一日券用在 4/25。2026 年版 ¥3,700，可在 JR 函館站觀光案內所、函館機場購買" },
   { name: "柯南 M30 電影票（シネマ太陽函館）", when: "4/25 10:00", status: "todo", note: "可先在影城官網預訂座位" },
-  { name: "函館山纜車", when: "4/24", status: "free", note: "現場購票，來回約 ¥1,800–2,000" },
-  { name: "五稜郭塔展望台", when: "4/26", status: "free", note: "現場購票，約 ¥1,000" },
   { name: "箱館奉行所", when: "4/26", status: "free", note: "現場購票，約 ¥500" },
 ];
 const LABEL = { todo: "未購買", done: "已購買", free: "現場買" };
