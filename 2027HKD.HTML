@@ -311,12 +311,16 @@ footer { color: var(--muted); font-size: 13px; text-align: center; padding: 40px
   <div class="section-title"><svg class="icon"><use href="#i-ticket"/></svg>票券購買狀態 <span class="small">（點按鈕可切換，會記在這台裝置上）</span></div>
   <div class="box"><ul class="tickets" id="tickets"></ul></div>
 
-  <div class="section-title" id="bus"><svg class="icon"><use href="#i-move"/></svg>巴士時刻表（4/27・平日）</div>
+  <div class="section-title" id="bus"><svg class="icon"><use href="#i-move"/></svg>巴士時刻表（4/27・平日・每段票價 ¥250）</div>
   <div class="box">
     <ul class="tickets bus">
       <li><div><div><span class="busno">61</span>JR 函館站前 → 東照宮參道</div><div class="when">去東照宮。一天只有 4 班，車程約 35 分鐘</div></div><div class="bt">09:02 發<br><span class="small">09:37 到</span></div></li>
-      <li><div><div><span class="busno">67</span>鍛治 2 丁目 → 駿河屋（美原方面）</div><div class="when">午餐後搭，往昭和ターミナル方向</div></div><div class="bt">12:42<br><span class="small">下一班 13:22</span></div></li>
-      <li><div><div><span class="busno">47</span>昭和ターミナル → 中央小学校前</div><div class="when">駿河屋走 1 分鐘到昭和ターミナル上車，坐 3 站（約 6 分鐘），下車走 1 分鐘就是 GRANDIR ICHII</div></div><div class="bt">14:23 發<br><span class="small">14:29 到</span></div></li>
+      <li><div><div><span class="busno">67</span>神山通【北陸銀行近く】→ 昭和ターミナル</div><div class="when">午餐後搭，下車就是駿河屋（時間含走到站牌）</div></div><div class="bt">12:39 出發<br><span class="small">12:53 到</span></div></li>
+      <li><div><div><span class="busno">72</span>神山通【北陸銀行近く】→ 昭和ターミナル</div><div class="when">備案 1</div></div><div class="bt">12:41 出發<br><span class="small">12:59 到</span></div></li>
+      <li><div><div><span class="busno">85A</span>神山通【北陸銀行近く】→ 昭和営業所前（Showa Eigyosho-mae）</div><div class="when">備案 2，13:14 上車・走到站牌約 6 分鐘</div></div><div class="bt">13:09 出發<br><span class="small">13:22 到</span></div></li>
+      <li><div><div><span class="busno">55G</span>昭和ターミナル → 中央小学校前</div><div class="when">下車後走到 GRANDIR ICHII</div></div><div class="bt">14:17 出發<br><span class="small">14:34 到</span></div></li>
+      <li><div><div><span class="busno">47</span>昭和ターミナル → 中央小学校前</div><div class="when">駿河屋走 2 分鐘到昭和ターミナル，14:23 上車，下車走 1 分鐘就是 GRANDIR ICHII</div></div><div class="bt">14:22 出發<br><span class="small">14:30 到</span></div></li>
+      <li><div><div><span class="busno">85A</span>昭和営業所前（Showa Eigyosho-mae）→ 中央小学校前</div><div class="when">也可以全程走路約 25 分鐘（1.8 公里）</div></div><div class="bt">14:39 出發<br><span class="small">14:57 到</span></div></li>
       <li><div><div><span class="busno">55F</span>亀田支所前 → 回飯店（函館站）</div><div class="when">唐吉軻德逛完搭，⚠️ 末班車</div></div><div class="bt">20:12<br><span class="small">末班</span></div></li>
     </ul>
     <div class="small" style="margin-top:8px">東照宮 → 鍛治這段搭計程車。班次參考 NAVITIME，可能還沒反映函館巴士 2026/11/09 的時刻改正，出發前請用 <a href="https://hakobus.co.jp/" target="_blank" rel="noopener" style="text-decoration:underline">函館巴士官網</a> 或 Google 地圖再確認一次。</div>
@@ -409,15 +413,15 @@ const DAYS = [
     { t: "18:30", kind: "spot", icon: "star", info: "goryokaku-park", title: "五稜郭公園夜櫻", q: "五稜郭公園" },
     { t: "20:00", kind: "move", icon: "move", title: "市電回飯店" },
   ]},
-  { date: "4/27", tr: 1200, trn: "巴士", tx: 1000, txn: "東照宮 → 鍛治，2 台 6 人分攤", week: "二", title: "東照宮與美原購物", items: [
+  { date: "4/27", tr: 1000, trn: "巴士 4 段 × ¥250", tx: 1000, txn: "東照宮 → 鍛治，2 台 6 人分攤", week: "二", title: "東照宮與美原購物", items: [
     { t: "08:00", kind: "food", icon: "food", info: "@conv", title: "早餐・便利商店", b: 600 },
     { t: "09:02", kind: "move", icon: "move", info: "@bus", title: "巴士 61 系統・函館站前 → 東照宮參道", note: "09:02 發車・09:37 到，車程約 35 分鐘。這條線一天只有 4 班，請提早 10 分鐘到站牌" },
     { t: "09:40", kind: "spot", icon: "pin",  info: "toshogu", title: "北海道東照宮", q: "北海道東照宮 函館" },
     { t: "10:40", kind: "move", icon: "move", title: "計程車 → 鍛治", note: "6 人叫 2 台，車程約 25 分鐘，每台約 ¥2,500–3,000。郊區不好攔車，參拜完請社務所或用 GO App 叫車" },
     { t: "11:15", kind: "food", icon: "food", title: "午餐・ゆで太郎 もつ次郎 函館鍛治店（蕎麥麵）", q: "ゆで太郎 もつ次郎 函館鍛治店", b: 900 },
-    { t: "12:42", kind: "move", icon: "move", info: "@bus", title: "巴士 67 系統・鍛治 2 丁目 → 駿河屋", note: "錯過的話下一班 13:22" },
+    { t: "12:39", kind: "move", icon: "move", info: "@bus", title: "巴士 → 駿河屋（3 班可選）", note: "都在神山通【北陸銀行近く】上車；67、72 在昭和ターミナル下車，85A 在昭和営業所前下車。① 12:39 出發 No.67 → 12:53 到　② 12:41 出發 No.72 → 12:59 到　③ 13:09 出發 No.85A（13:14 神山通【北陸銀行近く】上車，¥250）→ 13:22 到。時間含走到站牌" },
     { t: "13:00", kind: "spot", icon: "bag",  info: "mihara", title: "Book Market 函館美原店（駿河屋）", note: "二手動漫周邊、模型、公仔、卡牌、一番賞，10:00–24:00 全年無休", q: "ブックマーケット 函館美原店, 函館市美原3-53-46" },
-    { t: "14:23", kind: "move", icon: "move", info: "@bus", title: "巴士 47 系統・昭和ターミナル → 中央小学校前", note: "駿河屋走 1 分鐘到昭和ターミナル，坐 3 站約 6 分鐘，14:29 到；下車走 1 分鐘就是 GRANDIR ICHII" },
+    { t: "14:17", kind: "move", icon: "move", info: "@bus", title: "巴士 → GRANDIR ICHII（3 班可選，或走路）", note: "55G、47 在昭和ターミナル上車，85A 在昭和営業所前上車，都在中央小学校前下車。① 14:17 出發 No.55G → 14:34 到（下車要走一段）　② 14:22 出發 No.47（14:23 昭和ターミナル上車，¥250）→ 14:30 到　③ 14:39 出發 No.85A → 14:57 到。走路約 25 分鐘（1.8 公里）" },
     { t: "14:30", kind: "spot", icon: "bag",  info: "mihara", title: "美原商圈・GRANDIR ICHII・Animate", q: "美原 函館市" },
     { t: "17:00", kind: "food", icon: "food", title: "晚餐・岩見沢精肉卸直営焼肉 牛乃家 函館美原店", q: "牛乃家 函館美原店", b: 4000 },
     { t: "18:30", kind: "spot", icon: "bag",  info: "mihara", title: "唐吉軻德", note: "晚餐後逛到約 20:00，滿 ¥5,000 可免稅（帶護照）。記得留時間走到亀田支所前搭末班車", q: "MEGAドン・キホーテ 函館店" },
